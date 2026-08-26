@@ -13,10 +13,10 @@ func (c *Controller) PublishSafe(store *journal.Store, id string, incident uuid.
 		return fmt.Errorf("rack not found")
 	}
 	event := journal.EventFor(model.Incident{ID: incident, ZoneID: rack.ZoneID, Generation: rack.Revision}, "rack-safe", map[string]string{"rack": id})
-	rack.Safe = true
-	c.racks[id] = rack
 	if err := store.Append(event); err != nil {
 		return err
 	}
+	rack.Safe = true
+	c.racks[id] = rack
 	return nil
 }
